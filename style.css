@@ -1,0 +1,901 @@
+:root {
+  --clr-primary-400: hsl(337, 48%, 49%); /* Dark Pink */
+  --clr-primary-100: hsl(220, 60%, 99%); /* Link Water White */
+
+  --clr-secondary-500: hsl(207, 33%, 32%); /* San Juan Blue */
+  --clr-secondary-600: hsl(207, 27%, 15%); /* Mirage Blue */
+  --clr-secondary-300: hsl(337, 60%, 64%); /* Charm Pink */
+  --clr-secondary-200: hsl(207, 16%, 50%); /* Light San Juan Blue */
+  --clr-secondary-700: #edf3f8;
+
+  --size-100: 0.25rem;
+  --size-200: 0.5rem;
+  --size-300: 1rem;
+  --size-400: 1.5rem;
+  --size-500: 2.5rem;
+  --size-600: 3rem;
+  --size-700: 4rem;
+  --size-800: 5rem;
+  --size-900: 6rem;
+
+  --z-index-100: 100;
+  --z-index-200: 200;
+  --z-index-300: 300;
+  --z-index-400: 400;
+  --z-index-500: 500;
+  --z-index-600: 600;
+  --z-index-700: 700;
+
+  --ff-primary: "DM Serif Display", sans-serif;
+  --ff-secondary: "Public Sans", sans-serif;
+
+  --ff-body: var(--ff-secondary);
+  --ff-heading: var(--ff-primary);
+
+  --fw-regular: 400;
+  --fw-bold: 700;
+
+  --fs-400: 0.9375rem;
+  --fs-500: 1rem;
+  --fs-600: 1.125rem;
+  --fs-700: 2rem;
+  --fs-800: 2.25rem;
+
+  --fs-body: var(--fs-400);
+  --fs-nav: var(--fs-400);
+
+  --fs-button: var(--fs-400);
+  --fs-col: var(--fs-600);
+
+  --fs-secondary-heading: var(--fs-800);
+  --fs-primary-heading: var(--fs-700);
+}
+
+/* ! Root modifications acros the screens start*/
+
+@media (min-width: 768px) {
+  :root {
+    --fs-400: 0.9375rem;
+    --fs-500: 1rem;
+    --fs-600: 1.125rem;
+    --fs-700: 3rem;
+    --fs-800: 4.5rem;
+
+    --fs-primary-heading: var(--fs-700);
+    --fs-secondary-heading: var(--fs-700);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-400: 0.9375rem;
+    --fs-500: 1rem;
+    --fs-600: 1.125rem;
+    --fs-700: 3rem;
+    --fs-800: 4.5rem;
+
+    --fs-primary-heading: var(--fs-800);
+    --fs-secondary-heading: var(--fs-700);
+  }
+  .even-columns {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+}
+
+/* ! Root modifications acros the screens start end */
+
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  /* font: inherit; */
+}
+
+/* Prevent font size inflation */
+html {
+  -moz-bg-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+body.nav-open {
+  overflow: hidden;
+}
+
+/* Remove default margin in favour of better control in authored CSS */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin-block-end: 0;
+}
+
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+html,
+body {
+  height: 100%;
+}
+/* Set core body defaults */
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* Set shorter line heights on headings and interactive elements */
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+label {
+  line-height: 1.1;
+}
+
+/* Balance text wrapping on headings */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: currentColor;
+}
+
+/* Make images easier to work with */
+img,
+picture,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+/* Make sure textareas without a rows attribute are not tiny */
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+/* Anything that has been anchored to should have extra scroll margin */
+:target {
+  scroll-margin-block: 5ex;
+}
+
+/* Utility classes */
+
+/* Utility text colors */
+.text-primary-400 {
+  color: var(--clr-primary-400);
+}
+.text-primary-100 {
+  color: var(--clr-primary-100);
+}
+.text-secondary-500 {
+  color: var(--clr-secondary-500);
+}
+.text-secondary-600 {
+  color: var(--clr-secondary-600);
+}
+.text-secondary-300 {
+  color: var(--clr-secondary-300);
+}
+.text-secondary-200 {
+  color: var(--clr-secondary-200);
+}
+.description-text-1 {
+  line-height: 28px;
+  color: var(--clr-primary-100);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  font-family: var(--ff-body);
+  opacity: 70%;
+}
+.description-text-2 {
+  line-height: 28px;
+  font-family: var(--ff-body);
+  color: var(--clr-secondary-200);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  font-family: var(--ff-body);
+  opacity: 70%;
+}
+
+/* Utility backgrounds  */
+.bg-primary-400 {
+  background-color: var(--clr-primary-400);
+}
+.bg-primary-100 {
+  background-color: var(--clr-primary-100);
+}
+.bg-secondary-500 {
+  background-color: var(--clr-secondary-500);
+}
+.bg-secondary-600 {
+  background-color: var(--clr-secondary-600);
+}
+.bg-secondary-300 {
+  background-color: var(--clr-secondary-300);
+}
+.bg-secondary-200 {
+  background-color: var(--clr-secondary-200);
+}
+
+/* Utility font weights */
+.fw-bold {
+  font-weight: var(--fw-bold);
+}
+.fw-regular {
+  font-weight: var(--fw-regular);
+}
+
+/* Utility font sizes */
+.fs-primary-heading {
+  font-size: var(--fs-primary-heading);
+  line-height: 1;
+}
+.fs-secondary-heading {
+  font-size: var(--fs-secondary-heading);
+  line-height: 1;
+}
+.fs-body {
+  font-size: var(--fs-body);
+}
+.fs-button {
+  font-size: var(--fs-button);
+}
+.fs-col {
+  font-size: var(--fs-col);
+}
+.fs-nav {
+  font-size: var(--fs-nav);
+}
+
+/* Utility font familites */
+.ff-body {
+  font-family: var(--ff-body);
+}
+.ff-heading {
+  font-family: var(--ff-heading);
+}
+
+/* Utility styles */
+
+.opacity-25 {
+  opacity: 25%;
+}
+.opacity-50 {
+  opacity: 50%;
+}
+.opacity-70 {
+  opacity: 70%;
+}
+.visually-hidden {
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  width: 1px;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+}
+
+/* Components */
+
+.button-primary {
+  border-radius: 24px;
+  padding: 1rem 1.5rem;
+  font-size: var(--fs-button);
+  font-weight: bold;
+  background-color: var(--clr-primary-400);
+  color: var(--clr-primary-100);
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+.button-secondary {
+  border-radius: 24px;
+  padding: 1rem 2rem;
+  background-color: transparent;
+  font-size: var(--fs-button);
+  font-weight: bold;
+  color: var(--clr-primary-100);
+  border: 1px var(--clr-primary-100) solid;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+  background-color: var(--clr-secondary-300);
+}
+.button-secondary:hover,
+.button-secondary:focus-visible {
+  background-color: var(--clr-primary-100);
+  color: var(--clr-secondary-600);
+}
+
+/*! General styling start*/
+/* ---------------- Base: Mobile (≤767) ---------------- */
+
+.body {
+  background-color: var(--clr-secondary-700);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.padding-block {
+  padding-block: var(--size-800);
+}
+.padding-top {
+  padding-top: var(--size-800);
+}
+
+.even-columns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-400);
+}
+@media (min-width: 1024px) {
+  .even-columns {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.stack-media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-700);
+  text-align: center;
+}
+
+.stack-media .media-image {
+  order: -1;
+}
+/* On desktop even columns stand side by side */
+@media (min-width: 1024px) {
+  .stack-media {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  .stack-media .media-image {
+    order: 0;
+  }
+}
+
+.flow > * {
+  margin: 0;
+}
+
+.flow > * + * {
+  margin-top: var(--flow-space, 1.5rem);
+}
+
+/* ?Container styling start */
+.container {
+  margin-inline: 24px;
+}
+/* ---------------- Tablet (768–1023) ---------------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container {
+    margin-inline: 40px;
+  }
+}
+
+/* ---------------- Laptop Phase A (1190–1439) ---------------- */
+
+@media (min-width: 1190px) and (max-width: 1439px) {
+  .container {
+    width: 1110px;
+    margin-inline: auto;
+  }
+}
+
+/* ---------------- Laptop Phase B (1024–1189) ---------------- */
+
+@media (min-width: 1024px) and (max-width: 1189px) {
+  .container {
+    margin-inline: 40px;
+    width: calc(100% - 80px);
+    max-width: 1110px;
+  }
+}
+
+/* ---------------- Desktop (≥1440) ---------------- */
+@media (min-width: 1440px) {
+  .container {
+    width: 1110px;
+    margin-inline: 165px;
+  }
+}
+/* ? Container styling end */
+
+/* ! General Styling end */
+
+/*! Navigation styling start */
+
+.primary-header {
+  margin-top: var(--size-500);
+}
+
+.nav-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-left {
+  display: flex;
+  gap: var(--size-700);
+  align-items: center;
+}
+.nav-list {
+  display: flex;
+  gap: var(--size-500);
+}
+.nav-list a {
+  text-decoration: none;
+  color: var(--clr-secondary-500);
+  opacity: 70%;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  display: none;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.mobile-nav-open {
+  display: none;
+}
+.mobile-nav-close {
+  display: none;
+}
+
+.button-sidebar {
+  display: none;
+  width: 100%;
+}
+.button-tb-dp-only {
+  display: block;
+}
+
+/* ? At small screen the sidebar replaces the navbar */
+@media (max-width: 768px) {
+  .button-sidebar {
+    display: block;
+    width: 100%;
+  }
+  .button-tb-dp-only {
+    display: none;
+  }
+
+  .primary-navigation {
+    position: fixed;
+    inset: 0 0 0 25%;
+    background-color: var(--clr-secondary-600);
+
+    transform: translateX(100%);
+
+    transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    z-index: 1000;
+  }
+
+  .primary-navigation[data-visible] {
+    transform: translateX(0);
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--size-700);
+    padding: var(--size-900) var(--size-400);
+  }
+  .nav-list a {
+    color: var(--clr-primary-100);
+    opacity: 70%;
+    font-size: var(--fs-col);
+    text-decoration: none;
+  }
+  .divider {
+    display: block;
+  }
+
+  .mobile-nav-close {
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    margin-top: 8px;
+    position: absolute;
+    top: var(--size-500);
+    right: var(--size-400);
+    display: block;
+  }
+  .mobile-nav-open {
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    display: block;
+  }
+}
+/* ? At small screen the sidebar replaces the navbar end */
+
+/* ! Navigation styling end */
+
+/* ! Hero Section start */
+
+.hero-text {
+  max-width: 550px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--size-400);
+}
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+  order: -1;
+}
+.hero-span {
+  margin-top: var(--size-400);
+}
+
+.hero-image img {
+  width: 128px;
+}
+.hero-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.hero-form input {
+  border-radius: 24px;
+  padding: 1rem 1.75rem;
+  font-size: var(--fs-button);
+  font-weight: bold;
+  background-color: var(--clr-primary-100);
+  color: var(--clr-secondary-500);
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.hero-form input::placeholder {
+  background-color: var(--clr-primary-100);
+  color: var(--clr-secondary-500);
+  opacity: 50%;
+}
+
+.hero-text span {
+  color: var(--clr-secondary-200);
+  opacity: 100%;
+}
+
+/* !? Hero section tablet start */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero-image img {
+    width: 159px;
+  }
+  .hero-form {
+    position: relative;
+    max-width: 445px;
+    margin-inline: auto;
+  }
+
+  .hero-form .button-primary {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+/* ? Hero section tablet end */
+
+/* ? Hero section desktop start */
+@media (min-width: 1024px) and (max-width: 1440px) {
+  .hero-text {
+    max-width: none;
+    text-align: left;
+    gap: var(--size-600);
+  }
+  .hero-text h1 {
+    line-height: 72px;
+  }
+
+  .hero-image img {
+    width: 263px;
+  }
+  .hero-image {
+    order: 0;
+  }
+  .hero .even-columns {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: var(--size-400);
+  }
+
+  .hero-text {
+    order: 0;
+  }
+  .hero-form {
+    position: relative;
+    max-width: 445px;
+  }
+
+  .hero-form .button-primary {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+  }
+  .hero-span {
+    padding-left: 1.75rem;
+    margin-top: 1rem;
+  }
+}
+
+/* ? Hero section desktop end */
+/* ! Hero Section end */
+
+/* ! Who we work with section start */
+@media (min-width: 1024px) {
+  .stack-media {
+    text-align: left;
+  }
+}
+.logos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  justify-items: center;
+  row-gap: var(--size-500);
+  column-gap: var(--size-500);
+}
+@media (min-width: 768px) {
+  .logos-grid {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: var(--size-500);
+    column-gap: var(--size-700);
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+  @media (min-width: 768px) {
+    .logos-grid img {
+      transform: scale(1.2);
+    }
+  }
+  @media (min-width: 768px) {
+    .padding-top {
+      padding-top: var(--size-900);
+    }
+    .padding-block {
+      padding-block: var(--size-900);
+    }
+  }
+}
+
+/* ! Who we work with section end */
+/* !Easy to implement and simple ux/ux sections are done without corrections */
+
+/*! Three blocks seciton start */
+
+.three-blocks {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--size-600);
+}
+
+.block {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.block-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-300);
+}
+.three-blocks .block img {
+  margin-inline: auto;
+}
+
+/* ? Three blocks section tablet start */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .three-blocks {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .three-blocks p {
+    line-height: 25px;
+  }
+  .block img {
+    width: 88px;
+  }
+}
+/* ? Three blocks seciton tablet end */
+
+/* ? Three blocks seciton desktop start */
+@media (min-width: 1024px) {
+  .three-blocks {
+    flex-direction: row;
+    gap: 30px;
+  }
+  .three-blocks p {
+    line-height: 25px;
+  }
+}
+/* ? Three blocks seciton end */
+
+/*! Three blocks seciton end  */
+
+/* ! CTA seciton start */
+
+.cta .even-columns {
+  gap: var(--size-600);
+}
+.cta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 550px;
+}
+
+.cta-form input {
+  border-radius: 24px;
+  padding: 1rem 1.75rem;
+  font-size: var(--fs-button);
+  font-weight: bold;
+  background-color: var(--clr-primary-100);
+  color: var(--clr-secondary-500);
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.cta-form input::placeholder {
+  background-color: var(--clr-primary-100);
+  color: var(--clr-secondary-500);
+  opacity: 50%;
+}
+
+/* ? CTA section tablet start */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .cta-form {
+    position: relative;
+    max-width: 445px;
+  }
+
+  .cta-form .button-primary {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+/* ? CTA section desktop start */
+
+@media (min-width: 1024px) {
+  .cta-form {
+    position: relative;
+    max-width: 445px;
+  }
+
+  .cta-form .button-primary {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+/* ? CTA section desktop end */
+
+/* ! CTA section end */
+
+/* ! Footer start  */
+
+.footer {
+  padding-block: var(--size-700);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-500);
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-500);
+}
+
+.footer .nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-400);
+  padding: 0;
+}
+
+.footer .nav-list a {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--clr-primary-100);
+  text-decoration: none;
+}
+
+.footer-socials {
+  display: flex;
+  gap: var(--size-400);
+}
+.footer-logo img {
+  filter: brightness(0) invert(1);
+}
+@media (min-width: 768px) {
+  .footer {
+    padding-block: 2rem;
+  }
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-nav {
+    flex-direction: row;
+    gap: var(--size-700);
+  }
+
+  .footer .nav-list {
+    flex-direction: row;
+    gap: var(--size-500);
+  }
+}
+
+/* ! Footer end */
+
+/* ! Project done */
